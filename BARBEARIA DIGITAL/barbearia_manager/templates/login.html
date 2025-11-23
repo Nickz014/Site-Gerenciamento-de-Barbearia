@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Barbearia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-cut"></i> Barbearia</h1>
+                <p>Bem-vindo de volta!</p>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                <span><i class="fas fa-exclamation-triangle"></i></span>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/login" class="login-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        name="username" 
+                        placeholder="Usuário" 
+                        class="login-input"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        name="password" 
+                        placeholder="Senha" 
+                        class="login-input"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button class="login-btn" type="submit">
+                    <span>Entrar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
